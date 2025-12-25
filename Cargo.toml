@@ -1,0 +1,26 @@
+[package]
+name = "ai-recipe-engine"
+version = "1.0.0"
+edition = "2021"
+description = "Pure rules-based kitchen decision engine. No LLM needed!"
+
+[dependencies]
+# Date/time
+chrono = { version = "0.4", features = ["serde"] }
+
+# Serialization
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+
+# Web framework (Shuttle)
+shuttle-runtime = "0.57.0"
+shuttle-axum = "0.57.0"
+tokio = "1.28"
+
+# Utilities
+anyhow = "1.0"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
